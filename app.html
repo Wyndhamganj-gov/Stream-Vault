@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apps, APKs &amp; Useful Tools — Stream Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0b0d14; color: #fff; padding-bottom: 85px; }
+    .vault-card { background: linear-gradient(145deg, rgba(26, 30, 46, 0.9), rgba(16, 19, 30, 0.95)); border: 1px solid rgba(139, 92, 246, 0.22); }
+    .neon-btn { background: linear-gradient(90deg, #7c3aed, #9333ea); }
+  </style>
+</head>
+<body>
+  <div class="max-w-3xl mx-auto px-4 pt-5">
+    
+    <!-- Top Back Header -->
+    <header class="flex items-center justify-between mb-6">
+      <a href="index.html" class="text-xs text-cyan-400 hover:underline">← Back to Home</a>
+      <h1 class="text-lg font-extrabold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+        Stream Vault • Apps &amp; Tools
+      </h1>
+      <span class="w-12"></span>
+    </header>
+
+    <!-- =========================================================================
+         YAHAN APNE APPS, APKS AUR IMPORTANT WEBSITES ADD KAREIN
+         data-category me sirf "APKs" (Apps ke liye) ya "Tools" (Websites ke liye) likhein!
+         ========================================================================= -->
+    <h2 class="text-base font-bold mb-3">Important Apps, APKs &amp; Websites</h2>
+    <div id="appGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+
+      <!-- DEMO APK 1 (Edit title, desc, image, link) -->
+      <div class="vault-item"
+           data-title="MovieStream APK (Demo)"
+           data-desc="Ad-Free HD Movies & Live TV Android App"
+           data-category="APKs"
+           data-badge="APK • v2.4 (32MB)"
+           data-image="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=200&q=80"
+           data-link="https://example.com/app.apk"
+           data-btn="Download APK">
+      </div>
+
+      <!-- DEMO APK 2 -->
+      <div class="vault-item"
+           data-title="WebSeries Box APK (Demo)"
+           data-desc="All OTT Shows in One Lightweight App"
+           data-category="APKs"
+           data-badge="APK • 28MB"
+           data-image="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=200&q=80"
+           data-link="https://example.com/series.apk"
+           data-btn="Download APK">
+      </div>
+
+      <!-- DEMO USEFUL WEBSITE / TOOL 1 -->
+      <div class="vault-item"
+           data-title="MegaLink Downloader (Demo)"
+           data-desc="Fast Video & Direct File Grabber Website"
+           data-category="Tools"
+           data-badge="Web Tool"
+           data-image="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=200&q=80"
+           data-link="https://example.com"
+           data-btn="Open Website">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="fixed bottom-0 inset-x-0 bg-[#10131e]/95 border-t border-white/10 py-2.5 flex justify-around text-[11px]">
+    <a href="index.html" class="text-gray-400">Home</a>
+    <a href="movie.html" class="text-gray-400">Movies &amp; Anime</a>
+    <a href="app.html" class="text-purple-400 font-bold">Apps &amp; Tools</a>
+  </nav>
+
+  <!-- Auto-Render Script -->
+  <script>
+    document.querySelectorAll(".vault-item").forEach(el => {
+      el.className = "vault-item vault-card rounded-2xl p-3.5 flex flex-col justify-between";
+      el.innerHTML = `
+        <div class="flex items-start gap-3 mb-3.5">
+          <img src="${el.dataset.image}" class="w-12 h-12 rounded-xl object-cover border border-white/10">
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold text-sm truncate">${el.dataset.title}</h3>
+            <p class="text-xs text-gray-400 truncate mt-0.5">${el.dataset.desc}</p>
+            <span class="inline-block mt-1.5 text-[10px] px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">${el.dataset.badge}</span>
+          </div>
+        </div>
+        <a href="${el.dataset.link}" target="_blank" class="neon-btn block w-full text-center py-2 rounded-xl text-xs font-semibold">${el.dataset.btn}</a>`;
+    });
+  </script>
+</body>
+</html>
