@@ -3,9 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stream Vault — All-in-One Resource & Link Hub</title>
+  
+  <!-- =========================================================
+       [EDIT HERE 1]: META TAGS & WEBSITE TITLE
+       ========================================================= -->
+  <title>Stream Vault — Movies, Anime, Apps &amp; Useful Links</title>
+  <meta name="description" content="Stream Vault par payein best movies websites, anime portals, useful apps, APKs aur important tools ke direct links ek hi jagah." />
+  <meta name="keywords" content="Stream Vault, movies links, anime sites, android apk, useful websites" />
+  <meta name="theme-color" content="#0b0d14" />
+
+  <!-- Tailwind CSS & Google Font -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -39,19 +49,28 @@
 
   <div class="max-w-3xl mx-auto px-4 pt-5">
 
-    <!-- 1. TOP HEADER & LOGO -->
+    <!-- =========================================================
+         [EDIT HERE 2]: TOP HEADER, WEB LOGO & WEB NAME
+         ========================================================= -->
     <header class="flex flex-col items-center justify-center text-center mb-5">
       <div class="flex items-center gap-2.5">
-        <div id="brand-logo" class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 to-purple-600 p-[2px] shadow-lg shadow-purple-500/20">
-          <div class="w-full h-full bg-[#0b0d14] rounded-[10px] flex items-center justify-center">
-            <!-- Apna logo lagane ke liye neeche wala SVG hata kar <img> lagayein -->
+        
+        <!-- LOGO BOX -->
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 to-purple-600 p-[2px] shadow-lg shadow-purple-500/20">
+          <div class="w-full h-full bg-[#0b0d14] rounded-[10px] flex items-center justify-center overflow-hidden">
+            
+            <!-- Default Icon (Apna logo lagane par is <svg> ko hata dein) -->
             <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect x="3" y="4" width="18" height="16" rx="3" />
               <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" />
             </svg>
-            <!-- <img src="logo.png" alt="Stream Vault" class="w-full h-full object-cover rounded-[10px]"> -->
+
+            <!-- APNA LOGO LAGANE KE LIYE NICHE WALI LINE UNCOMMENT KAREIN: -->
+            <!-- <img src="logo.png" alt="Stream Vault Logo" class="w-full h-full object-cover"> -->
           </div>
         </div>
+
+        <!-- WEBSITE NAME (Chhota & Center) -->
         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">
           Stream Vault
         </h1>
@@ -59,7 +78,7 @@
       <p class="text-[11px] text-gray-400 mt-1 tracking-wide">All-in-One Resource &amp; Link Hub</p>
     </header>
 
-    <!-- 2. SEARCH BAR -->
+    <!-- SEARCH BAR -->
     <div class="relative mb-6">
       <span class="absolute inset-y-0 left-3.5 flex items-center text-gray-400">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -70,29 +89,29 @@
       <input
         type="text"
         id="searchInput"
-        onkeyup="renderAll()"
+        onkeyup="renderHome()"
         placeholder="Search websites, apps, movies, anime..."
         class="w-full bg-[#141824] border border-purple-500/25 focus:border-purple-500 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-gray-400 outline-none transition"
       />
     </div>
 
-    <!-- 3. BEST SUGGESTION 🔥 -->
+    <!-- BEST SUGGESTION 🔥 (movie.html se automatic aayega) -->
     <section class="mb-6">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-base sm:text-lg font-bold flex items-center gap-1.5">
           Best Suggestion <span>🔥</span>
         </h2>
-        <span class="text-xs text-purple-400 font-medium">Featured</span>
+        <a href="movie.html" class="text-xs text-purple-400 hover:underline font-medium">View Movies Page →</a>
       </div>
       <div id="featuredContainer" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2">
         <p class="text-xs text-gray-400">Loading suggestions...</p>
       </div>
     </section>
 
-    <!-- 4. CATEGORY FILTER TABS -->
+    <!-- CATEGORY FILTER TABS -->
     <section class="mb-5">
-      <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="setCategory('All', this)" class="cat-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white border border-purple-400 shadow-md shadow-purple-500/30 whitespace-nowrap">All</button>
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="setCategory('All', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white border border-purple-400 shadow-md shadow-purple-500/30 whitespace-nowrap">All</button>
         <button onclick="setCategory('Movies', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#151926] text-gray-300 border border-white/10 hover:border-purple-500/50 whitespace-nowrap">Movies</button>
         <button onclick="setCategory('Web Series', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#151926] text-gray-300 border border-white/10 hover:border-purple-500/50 whitespace-nowrap">Web Series</button>
         <button onclick="setCategory('Anime', this)" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#151926] text-gray-300 border border-white/10 hover:border-purple-500/50 whitespace-nowrap">Anime</button>
@@ -101,288 +120,149 @@
       </div>
     </section>
 
-    <!-- 5. EXPLORE RESOURCES GRID -->
+    <!-- EXPLORE RESOURCES GRID (movie.html + app.html dono se automatic aayega) -->
     <section>
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-base sm:text-lg font-bold">Explore Resources</h2>
         <span id="itemCount" class="text-xs text-gray-400">0 Links</span>
       </div>
       <div id="resourcesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
-      <div id="emptyState" class="hidden text-center py-12 text-gray-400 text-sm">
-        Abhi is category mein koi link nahi hai.
+      <div id="emptyState" class="hidden text-center py-10 text-gray-400 text-sm">
+        Koi matching link ya app nahi mila.
       </div>
     </section>
+
   </div>
 
-  <!-- 6. BOTTOM NAVIGATION BAR -->
-  <nav class="fixed bottom-0 inset-x-0 bg-[#10131e]/95 backdrop-blur-md border-t border-white/10 z-40">
+  <!-- BOTTOM NAVIGATION (Direct separate pages par jane ke liye bhi) -->
+  <nav class="fixed bottom-0 inset-x-0 bg-[#10131e]/95 backdrop-blur-md border-t border-white/10 z-50">
     <div class="max-w-3xl mx-auto flex justify-around items-center py-2.5 px-2 text-[11px] font-medium">
-      <button onclick="quickNav('All')" class="flex flex-col items-center gap-1 text-purple-400">
+      <a href="index.html" class="flex flex-col items-center gap-1 text-purple-400">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
         <span>Home</span>
-      </button>
-      <button onclick="quickNav('APKs')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-white">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-        <span>APKs</span>
-      </button>
-      <button onclick="quickNav('Movies')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-white">
+      </a>
+      <a href="movie.html" class="flex flex-col items-center gap-1 text-gray-400 hover:text-white">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-        <span>Movies</span>
-      </button>
-      <!-- Admin Panel Trigger Button -->
-      <button onclick="openAdminModal()" class="flex flex-col items-center gap-1 text-gray-400 hover:text-cyan-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span>Admin</span>
-      </button>
+        <span>Movies &amp; Anime</span>
+      </a>
+      <a href="app.html" class="flex flex-col items-center gap-1 text-gray-400 hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Apps &amp; Tools</span>
+      </a>
     </div>
   </nav>
 
-  <!-- 7. ADMIN MODAL (Login + Live Add/Delete) -->
-  <div id="adminModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-[#141824] border border-purple-500/40 rounded-2xl w-full max-w-md p-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-base font-bold text-cyan-400">Stream Vault Admin</h3>
-        <button onclick="closeAdminModal()" class="text-gray-400 hover:text-white text-lg">&times;</button>
-      </div>
-
-      <!-- Login Form (Jab logged out ho) -->
-      <div id="loginSection" class="space-y-3">
-        <input type="email" id="adminEmail" placeholder="Admin Email" class="w-full bg-[#0b0d14] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-purple-500">
-        <input type="password" id="adminPass" placeholder="Password" class="w-full bg-[#0b0d14] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-purple-500">
-        <button onclick="adminLogin()" class="neon-btn w-full py-2.5 rounded-xl text-sm font-semibold">Login to Edit</button>
-        <p id="loginError" class="text-xs text-red-400 hidden"></p>
-      </div>
-
-      <!-- Add New Link Form (Jab logged in ho) -->
-      <div id="editorSection" class="hidden space-y-3">
-        <div class="flex justify-between items-center bg-green-500/10 border border-green-500/30 px-3 py-2 rounded-xl text-xs text-green-300">
-          <span>Logged in as Admin</span>
-          <button onclick="adminLogout()" class="text-red-400 underline">Logout</button>
-        </div>
-
-        <select id="itemSection" class="w-full bg-[#0b0d14] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none">
-          <option value="resource">Explore Resources (Normal Grid)</option>
-          <option value="featured">Best Suggestion 🔥 (Top Banner)</option>
-        </select>
-
-        <input type="text" id="itemName" placeholder="Title / App Name (e.g. CinePulse HD)" class="w-full bg-[#0b0d14] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none">
-        <input type="text" id="itemDesc" placeholder="Short Description" class="w-full bg-[#0b0d14] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none">
-        
-        <select id="itemCategory" class="w-full bg-[#0b0d14] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none">
-          <option value="Movies">Movies</option>
-          <option value="Web Series">Web Series</option>
-          <option value="Anime">Anime</option>
-          <option value="APKs">Apps &amp; APKs</option>
-          <option value="Tools">Websites &amp; Tools</option>
-        </select>
-
-        <input type="text" id="itemBadge" placeholder="Badge / Tag (e.g. APK v2.4 ya Free HD)" class="w-full bg-[#0b0d14] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none">
-        <input type="url" id="itemImage" placeholder="Photo / Icon URL (https://...)" class="w-full bg-[#0b0d14] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none">
-        <input type="url" id="itemLink" placeholder="Website ya APK Link (https://...)" class="w-full bg-[#0b0d14] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none">
-        <input type="text" id="itemBtnText" value="Visit Link" placeholder="Button Text (e.g. Download APK)" class="w-full bg-[#0b0d14] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none">
-
-        <button onclick="addNewItem()" id="saveBtn" class="neon-btn w-full py-2.5 rounded-xl text-sm font-semibold">+ Add to Live Website</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 8. FIREBASE SDK & LOGIC -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
-
-    // >>> YAHAN APNA FIREBASE CONFIG PASTE KAREIN <<<
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    let allItems = [];
+  <!-- AUTO-LOADER SCRIPT (Isse chhedne ki zaroorat nahi hai) -->
+  <script>
+    let allFeatured = [];
+    let allResources = [];
     let currentCategory = "All";
-    let isAdmin = false;
 
-    // Auth State Check (Admin login hai ya nahi)
-    onAuthStateChanged(auth, (user) => {
-      isAdmin = !!user;
-      document.getElementById("loginSection").classList.toggle("hidden", isAdmin);
-      document.getElementById("editorSection").classList.toggle("hidden", !isAdmin);
-      renderAll(); // Admin login hone par har card par Delete button dikhega
-    });
+    // movie.html aur app.html ke andar likhe cards ko automatic read karna
+    async function loadFromSeparatePages() {
+      try {
+        const [movieRes, appRes] = await Promise.all([
+          fetch("movie.html").then(r => r.text()),
+          fetch("app.html").then(r => r.text())
+        ]);
 
-    // Real-time Database Listener (Bina refresh kiye live update hoga)
-    const q = query(collection(db, "vault_items"), orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
-      allItems = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderAll();
-    });
+        const parser = new DOMParser();
+        const movieDoc = parser.parseFromString(movieRes, "text/html");
+        const appDoc = parser.parseFromString(appRes, "text/html");
 
-    // Render Featured + Main Grid
-    window.renderAll = function() {
+        // 1. movie.html se Best Suggestions 🔥 nikalna
+        movieDoc.querySelectorAll(".suggestion-item").forEach(el => {
+          allFeatured.push({
+            title: el.dataset.title,
+            subtitle: el.dataset.desc,
+            tag: el.dataset.tag,
+            image: el.dataset.image,
+            link: el.dataset.link,
+            btnText: el.dataset.btn || "Visit Site"
+          });
+        });
+
+        // 2. movie.html aur app.html dono se normal cards nikalna
+        [...movieDoc.querySelectorAll(".vault-item"), ...appDoc.querySelectorAll(".vault-item")].forEach(el => {
+          allResources.push({
+            name: el.dataset.title,
+            desc: el.dataset.desc,
+            category: el.dataset.category,
+            badge: el.dataset.badge,
+            icon: el.dataset.image,
+            link: el.dataset.link,
+            btnText: el.dataset.btn || "Open Link"
+          });
+        });
+
+        renderHome();
+      } catch (err) {
+        console.error("Pages load error:", err);
+      }
+    }
+
+    function renderHome() {
       const searchText = document.getElementById("searchInput").value.toLowerCase();
+      
+      // Render Best Suggestions 🔥
       const featuredContainer = document.getElementById("featuredContainer");
-      const resourcesGrid = document.getElementById("resourcesGrid");
-      const emptyState = document.getElementById("emptyState");
-      const itemCount = document.getElementById("itemCount");
-
-      // 1. Best Suggestions 🔥
-      const featured = allItems.filter(i => i.section === "featured");
-      featuredContainer.innerHTML = featured.length ? featured.map(item => `
-        <div class="vault-card min-w-[230px] sm:min-w-[250px] rounded-2xl overflow-hidden flex-shrink-0 flex flex-col justify-between relative">
-          ${isAdmin ? `<button onclick="deleteItem('${item.id}')" class="absolute top-2 left-2 z-10 bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-md">Delete</button>` : ""}
+      featuredContainer.innerHTML = allFeatured.map(item => `
+        <div class="vault-card min-w-[230px] sm:min-w-[250px] rounded-2xl overflow-hidden flex-shrink-0 flex flex-col justify-between">
           <div class="relative h-32 w-full bg-gray-900">
-            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" loading="lazy">
+            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" loading="lazy">
             <span class="absolute top-2.5 right-2.5 bg-black/70 backdrop-blur-md text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-white/15">
-              ${item.badge || item.category}
+              ${item.tag}
             </span>
           </div>
           <div class="p-3.5">
-            <h3 class="font-bold text-sm text-white truncate">${item.name}</h3>
-            <p class="text-xs text-gray-400 truncate mt-0.5 mb-3">${item.desc}</p>
+            <h3 class="font-bold text-sm text-white truncate">${item.title}</h3>
+            <p class="text-xs text-gray-400 truncate mt-0.5 mb-3">${item.subtitle}</p>
             <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="neon-btn block w-full text-center py-2 rounded-xl text-xs font-semibold text-white">
-              ${item.btnText || "Visit Site"}
+              ${item.btnText}
             </a>
           </div>
         </div>
-      `).join("") : `<p class="text-xs text-gray-500">Admin se Best Suggestion add karein.</p>`;
+      `).join("");
 
-      // 2. Main Resources Grid
-      const filtered = allItems.filter(item => {
-        const isNormal = item.section !== "featured";
-        const matchesCat = currentCategory === "All" || item.category === currentCategory;
-        const matchesSearch = (item.name || "").toLowerCase().includes(searchText) ||
-                              (item.desc || "").toLowerCase().includes(searchText);
-        return isNormal && matchesCat && matchesSearch;
+      // Render Grid
+      const filtered = allResources.filter(item => {
+        const matchCat = currentCategory === "All" || item.category === currentCategory;
+        const matchSearch = item.name.toLowerCase().includes(searchText) || item.desc.toLowerCase().includes(searchText);
+        return matchCat && matchSearch;
       });
 
-      itemCount.textContent = `${filtered.length} Links`;
-      emptyState.classList.toggle("hidden", filtered.length > 0);
+      document.getElementById("itemCount").textContent = `${filtered.length} Links`;
+      document.getElementById("emptyState").classList.toggle("hidden", filtered.length > 0);
 
-      resourcesGrid.innerHTML = filtered.map(item => `
-        <div class="vault-card rounded-2xl p-3.5 flex flex-col justify-between relative">
-          ${isAdmin ? `<button onclick="deleteItem('${item.id}')" class="absolute top-2.5 right-2.5 bg-red-600/90 text-white text-[10px] px-2 py-0.5 rounded-md">Delete</button>` : ""}
+      document.getElementById("resourcesGrid").innerHTML = filtered.map(item => `
+        <div class="vault-card rounded-2xl p-3.5 flex flex-col justify-between">
           <div class="flex items-start gap-3 mb-3.5">
-            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover bg-gray-800 border border-white/10 flex-shrink-0" loading="lazy">
-            <div class="min-w-0 flex-1 pr-10">
+            <img src="${item.icon}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover bg-gray-800 border border-white/10 flex-shrink-0" loading="lazy">
+            <div class="min-w-0 flex-1">
               <h3 class="font-bold text-sm text-white truncate">${item.name}</h3>
               <p class="text-xs text-gray-400 truncate mt-0.5">${item.desc}</p>
               <span class="inline-block mt-1.5 text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
-                ${item.badge || item.category}
+                ${item.badge}
               </span>
             </div>
           </div>
           <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="neon-btn block w-full text-center py-2 rounded-xl text-xs font-semibold text-white">
-            ${item.btnText || "Open Link"}
+            ${item.btnText}
           </a>
         </div>
       `).join("");
-    };
+    }
 
-    // Admin Functions
-    window.openAdminModal = () => document.getElementById("adminModal").classList.remove("hidden");
-    window.closeAdminModal = () => document.getElementById("adminModal").classList.add("hidden");
-
-    window.adminLogin = async () => {
-      const email = document.getElementById("adminEmail").value;
-      const pass = document.getElementById("adminPass").value;
-      const err = document.getElementById("loginError");
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        err.classList.add("hidden");
-      } catch (e) {
-        err.textContent = "Galat Email ya Password!";
-        err.classList.remove("hidden");
-      }
-    };
-
-    window.adminLogout = () => signOut(auth);
-
-    window.addNewItem = async () => {
-      const btn = document.getElementById("saveBtn");
-      const name = document.getElementById("itemName").value.trim();
-      const link = document.getElementById("itemLink").value.trim();
-      if (!name || !link) return alert("Name aur Link dalna zaroori hai!");
-
-      btn.disabled = true;
-      btn.textContent = "Saving...";
-      try {
-        await addDoc(collection(db, "vault_items"), {
-          section: document.getElementById("itemSection").value,
-          name,
-          desc: document.getElementById("itemDesc").value.trim(),
-          category: document.getElementById("itemCategory").value,
-          badge: document.getElementById("itemBadge").value.trim(),
-          image: document.getElementById("itemImage").value.trim() || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=300",
-          link,
-          btnText: document.getElementById("itemBtnText").value.trim() || "Visit Link",
-          createdAt: serverTimestamp()
-        });
-        document.getElementById("itemName").value = "";
-        document.getElementById("itemDesc").value = "";
-        document.getElementById("itemLink").value = "";
-        closeAdminModal();
-      } catch (e) {
-        alert("Permission Error: Check karein ki Firestore Rules mein aapka hi Admin Email likha hai.");
-      }
-      btn.disabled = false;
-      btn.textContent = "+ Add to Live Website";
-    };
-
-    window.deleteItem = async (id) => {
-      if (confirm("Kya aap is card ko delete karna chahte hain?")) {
-        await deleteDoc(doc(db, "vault_items", id));
-      }
-    };
-
-    window.setCategory = (category, btnElement) => {
+    function setCategory(category, btn) {
       currentCategory = category;
       document.querySelectorAll(".cat-btn").forEach(b => {
         b.className = "cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#151926] text-gray-300 border border-white/10 hover:border-purple-500/50 whitespace-nowrap";
       });
-      if (btnElement) {
-        btnElement.className = "cat-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white border border-purple-400 shadow-md shadow-purple-500/30 whitespace-nowrap";
-      }
-      renderAll();
-    };
+      btn.className = "cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white border border-purple-400 shadow-md shadow-purple-500/30 whitespace-nowrap";
+      renderHome();
+    }
 
-    window.quickNav = (category) => {
-      const buttons = document.querySelectorAll(".cat-btn");
-      let targetBtn = buttons[0];
-      buttons.forEach(b => { if (b.textContent.trim().includes(category)) targetBtn = b; });
-      setCategory(category, targetBtn);
-      window.scrollTo({ top: 200, behavior: "smooth" });
-    };
-    <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyB_pIhXEtN054dZJg4wKNsOqajS8WkFwSg",
-    authDomain: "stream-valut-provider.firebaseapp.com",
-    projectId: "stream-valut-provider",
-    storageBucket: "stream-valut-provider.firebasestorage.app",
-    messagingSenderId: "814902764208",
-    appId: "1:814902764208:web:cc3089f6d9bec6d87d9175",
-    measurementId: "G-ZRQRXX039Y"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>
+    loadFromSeparatePages();
   </script>
 </body>
 </html>
