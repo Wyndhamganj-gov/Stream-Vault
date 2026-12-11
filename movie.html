@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movies, Web Series &amp; Anime — Stream Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0b0d14; color: #fff; padding-bottom: 85px; }
+    .vault-card { background: linear-gradient(145deg, rgba(26, 30, 46, 0.9), rgba(16, 19, 30, 0.95)); border: 1px solid rgba(139, 92, 246, 0.22); }
+    .neon-btn { background: linear-gradient(90deg, #7c3aed, #9333ea); }
+  </style>
+</head>
+<body>
+  <div class="max-w-3xl mx-auto px-4 pt-5">
+    
+    <!-- Top Back Header -->
+    <header class="flex items-center justify-between mb-6">
+      <a href="index.html" class="text-xs text-cyan-400 hover:underline">← Back to Home</a>
+      <h1 class="text-lg font-extrabold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+        Stream Vault • Movies
+      </h1>
+      <span class="w-12"></span>
+    </header>
+
+    <!-- =========================================================================
+         SECTION A: BEST SUGGESTION 🔥 (Yahan jo add karenge wo Home par top me dikhega)
+         Naya add karne ke liye ek <div class="suggestion-item" ...></div> copy-paste karein
+         ========================================================================= -->
+    <h2 class="text-base font-bold mb-3">Best Suggestion 🔥</h2>
+    <div id="suggestionList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
+
+      <!-- DEMO ITEM 1 (Edit title, desc, image, link) -->
+      <div class="suggestion-item"
+           data-title="CinePulse HD (Demo)"
+           data-desc="Free 4K Movies & Dual Audio Streaming"
+           data-tag="Movie"
+           data-image="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80"
+           data-link="https://example.com"
+           data-btn="Visit Site">
+      </div>
+
+      <!-- DEMO ITEM 2 (Edit title, desc, image, link) -->
+      <div class="suggestion-item"
+           data-title="AnimeZone Pro (Demo)"
+           data-desc="Sub & Dub Latest Anime Episodes"
+           data-tag="Anime"
+           data-image="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80"
+           data-link="https://example.com"
+           data-btn="Watch Now">
+      </div>
+
+      <!-- DEMO ITEM 3 (Edit title, desc, image, link) -->
+      <div class="suggestion-item"
+           data-title="SeriesHub Ultra (Demo)"
+           data-desc="All OTT Web Series Direct Links"
+           data-tag="Web Series"
+           data-image="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=600&q=80"
+           data-link="https://example.com"
+           data-btn="Open Link">
+      </div>
+
+    </div>
+
+    <!-- =========================================================================
+         SECTION B: ALL MOVIES, WEB SERIES & ANIME LINKS
+         data-category me sirf "Movies", "Web Series", ya "Anime" likhein!
+         ========================================================================= -->
+    <h2 class="text-base font-bold mb-3">Movies, Web Series &amp; Anime Sites</h2>
+    <div id="movieGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+
+      <!-- MOVIE SITE 1 -->
+      <div class="vault-item"
+           data-title="FlixStream 4K (Demo)"
+           data-desc="Bollywood & Hollywood Direct Download"
+           data-category="Movies"
+           data-badge="Movies • HD"
+           data-image="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=200&q=80"
+           data-link="https://example.com"
+           data-btn="Visit Site">
+      </div>
+
+      <!-- ANIME SITE 1 -->
+      <div class="vault-item"
+           data-title="AniWatch Ultra (Demo)"
+           data-desc="Fastest Ad-Free Anime Portal"
+           data-category="Anime"
+           data-badge="Anime • Sub/Dub"
+           data-image="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=200&q=80"
+           data-link="https://example.com"
+           data-btn="Watch Now">
+      </div>
+
+      <!-- WEB SERIES SITE 1 -->
+      <div class="vault-item"
+           data-title="CineBase Mirrors (Demo)"
+           data-desc="Working Backup Web Series Links"
+           data-category="Web Series"
+           data-badge="Web Series"
+           data-image="https://images.unsplash.com/photo-1585951237318-9ea5e175b891?auto=format&fit=crop&w=200&q=80"
+           data-link="https://example.com"
+           data-btn="Open Link">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="fixed bottom-0 inset-x-0 bg-[#10131e]/95 border-t border-white/10 py-2.5 flex justify-around text-[11px]">
+    <a href="index.html" class="text-gray-400">Home</a>
+    <a href="movie.html" class="text-purple-400 font-bold">Movies &amp; Anime</a>
+    <a href="app.html" class="text-gray-400">Apps &amp; Tools</a>
+  </nav>
+
+  <!-- Auto-Render Script (Taaki direct movie.html kholne par bhi sundar cards dikhen) -->
+  <script>
+    document.querySelectorAll(".suggestion-item").forEach(el => {
+      el.className = "suggestion-item vault-card rounded-2xl overflow-hidden flex flex-col justify-between";
+      el.innerHTML = `
+        <div class="relative h-32 w-full bg-gray-900">
+          <img src="${el.dataset.image}" class="w-full h-full object-cover">
+          <span class="absolute top-2 right-2 bg-black/70 text-[10px] px-2.5 py-0.5 rounded-full border border-white/15">${el.dataset.tag}</span>
+        </div>
+        <div class="p-3.5">
+          <h3 class="font-bold text-sm truncate">${el.dataset.title}</h3>
+          <p class="text-xs text-gray-400 truncate mt-0.5 mb-3">${el.dataset.desc}</p>
+          <a href="${el.dataset.link}" target="_blank" class="neon-btn block w-full text-center py-2 rounded-xl text-xs font-semibold">${el.dataset.btn}</a>
+        </div>`;
+    });
+
+    document.querySelectorAll(".vault-item").forEach(el => {
+      el.className = "vault-item vault-card rounded-2xl p-3.5 flex flex-col justify-between";
+      el.innerHTML = `
+        <div class="flex items-start gap-3 mb-3.5">
+          <img src="${el.dataset.image}" class="w-12 h-12 rounded-xl object-cover border border-white/10">
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold text-sm truncate">${el.dataset.title}</h3>
+            <p class="text-xs text-gray-400 truncate mt-0.5">${el.dataset.desc}</p>
+            <span class="inline-block mt-1.5 text-[10px] px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">${el.dataset.badge}</span>
+          </div>
+        </div>
+        <a href="${el.dataset.link}" target="_blank" class="neon-btn block w-full text-center py-2 rounded-xl text-xs font-semibold">${el.dataset.btn}</a>`;
+    });
+  </script>
+</body>
+</html>
